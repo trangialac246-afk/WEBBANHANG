@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giỏ Hàng | TEA & COFFEE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "brand-dark": "#0a0a0a",
+              "brand-gold": "#c5a367",
+              "brand-soft": "#141414",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap");
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #0a0a0a;
+        color: white;
+      }
+      .cart-card {
+        background-color: #111111;
+        border: 1px solid #1f1f1f;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header
+      class="bg-black/90 border-b border-white/5 sticky top-0 z-50 backdrop-blur-md"
+    >
+      <div
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <a
+          href="index.html"
+          class="text-xl font-bold tracking-widest uppercase flex items-center gap-2"
+        >
+          <span class="text-brand-gold">TEA</span>
+          <span class="text-white">&</span>
+          <span class="text-white">COFFEE</span>
+        </a>
+        <nav
+          class="hidden lg:flex space-x-8 text-[13px] font-semibold uppercase tracking-widest"
+        >
+          <a
+            href="index.html"
+            class="text-white/70 hover:text-brand-gold transition"
+            >Trang Chủ</a
+          >
+          <a
+            href="sanpham.html"
+            class="text-white/70 hover:text-brand-gold transition"
+            >Thực Đơn</a
+          >
+          <a
+            href="dathang.html"
+            class="text-white/70 hover:text-brand-gold transition"
+            >Đặt Hàng</a
+          >
+          <a
+            href="phanhoi.html"
+            class="text-white/70 hover:text-brand-gold transition"
+            >Phản Hồi</a
+          >
+          <a
+            href="giohang.html"
+            class="text-brand-gold border-b border-brand-gold pb-1"
+            >Giỏ Hàng</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-grow py-16">
+      <div class="container mx-auto px-6">
+        <h1 class="text-4xl font-bold mb-12 tracking-tighter uppercase">
+          GIỎ HÀNG <span class="text-brand-gold">CỦA BẠN</span>
+        </h1>
+
+        <div class="flex flex-col lg:flex-row gap-10">
+          <div class="lg:w-2/3 space-y-6">
+            <div
+              id="cart-items-list"
+              class="cart-card p-8 rounded-3xl space-y-2"
+            >
+              <p class="text-gray-500 text-center py-10 italic">
+                Đang tải giỏ hàng...
+              </p>
+            </div>
+
+            <div class="flex justify-between items-center px-2 pt-4">
+              <button
+                onclick="clearCart()"
+                class="text-gray-500 text-[10px] font-bold uppercase tracking-widest hover:text-red-500 transition"
+              >
+                <i class="fa-solid fa-xmark mr-1"></i> Xóa tất cả
+              </button>
+              <a
+                href="sanpham.html"
+                class="text-brand-gold text-[10px] font-bold uppercase tracking-widest hover:text-white transition"
+              >
+                Tiếp tục mua sắm
+                <i class="fa-solid fa-arrow-right-long ml-1"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:w-1/3">
+            <div class="cart-card p-8 rounded-3xl sticky top-28 shadow-2xl">
+              <h2
+                class="text-xl font-bold mb-8 uppercase tracking-widest border-b border-white/5 pb-4"
+              >
+                Tóm tắt đơn hàng
+              </h2>
+              <div class="space-y-5">
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-500 italic">Giao hàng</span>
+                  <span class="text-green-500 font-bold uppercase text-[10px]"
+                    >Miễn phí</span
+                  >
+                </div>
+                <div
+                  class="pt-6 border-t border-white/5 flex justify-between items-end"
+                >
+                  <span class="text-sm font-bold uppercase tracking-tighter"
+                    >Tổng thanh toán</span
+                  >
+                  <div class="text-right">
+                    <span
+                      id="total-amount"
+                      class="text-3xl font-black text-brand-gold block"
+                      >0đ</span
+                    >
+                    <span
+                      class="text-[9px] text-gray-600 uppercase tracking-widest"
+                      >Đã bao gồm VAT</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <button
+                onclick="checkout()"
+                class="block w-full bg-brand-gold text-black text-center py-5 rounded-2xl mt-10 font-black uppercase tracking-widest hover:bg-white transition-all transform hover:-translate-y-1"
+              >
+                Thanh Toán Ngay
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-black py-16 border-t border-white/5 text-center">
+      <div
+        class="text-2xl font-black tracking-[0.4em] mb-8 uppercase flex items-center justify-center gap-2"
+      >
+        <span class="text-brand-gold">TEA</span>
+        <span class="text-white">&</span>
+        <span class="text-white">COFFEE</span>
+      </div>
+      <div class="flex justify-center gap-6 mb-10">
+        <a
+          href="https://facebook.com"
+          target="_blank"
+          class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:text-brand-gold transition"
+          ><i class="fa-brands fa-facebook-f"></i
+        ></a>
+        <a
+          href="https://instagram.com"
+          target="_blank"
+          class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:text-brand-gold transition"
+          ><i class="fa-brands fa-instagram"></i
+        ></a>
+        <a
+          href="https://tiktok.com"
+          target="_blank"
+          class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:text-brand-gold transition"
+          ><i class="fa-brands fa-tiktok"></i
+        ></a>
+      </div>
+      <p class="text-gray-700 text-[10px] uppercase tracking-[0.5em]">
+        © 2026 TEA & COFFEE — ALL RIGHTS RESERVED
+      </p>
+    </footer>
+
+    <script>
+      // Giả sử dữ liệu giỏ hàng được lưu trong LocalStorage (Bạn cần cập nhật hàm thêm vào giỏ hàng ở trang SanPham)
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      function renderCart() {
+        const list = document.getElementById("cart-items-list");
+        if (cart.length === 0) {
+          list.innerHTML =
+            '<p class="text-gray-600 text-center py-20 italic">Giỏ hàng đang trống...</p>';
+          document.getElementById("total-amount").innerText = "0đ";
+          return;
+        }
+
+        list.innerHTML = cart
+          .map(
+            (item, index) => `
+                <div class="cart-item flex items-center justify-between border-b border-white/5 py-6">
+                    <div>
+                        <h3 class="font-bold uppercase text-white tracking-wide">${item.name}</h3>
+                        <p class="text-brand-gold text-sm font-bold">${item.price.toLocaleString("vi-VN")}đ</p>
+                    </div>
+                    <div class="flex items-center space-x-8">
+                        <div class="flex items-center bg-brand-soft border border-white/10 rounded-xl p-1">
+                            <button onclick="changeQty(${index}, -1)" class="w-8 h-8 flex items-center justify-center hover:text-brand-gold transition">-</button>
+                            <span class="w-10 text-center text-sm font-bold">${item.quantity}</span>
+                            <button onclick="changeQty(${index}, 1)" class="w-8 h-8 flex items-center justify-center hover:text-brand-gold transition">+</button>
+                        </div>
+                        <button onclick="removeItem(${index})" class="text-gray-600 hover:text-red-500 transition px-2">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            `,
+          )
+          .join("");
+
+        updateTotal();
+      }
+
+      function changeQty(index, delta) {
+        cart[index].quantity += delta;
+        if (cart[index].quantity < 1) cart[index].quantity = 1;
+        saveAndRender();
+      }
+
+      function removeItem(index) {
+        cart.splice(index, 1);
+        saveAndRender();
+      }
+
+      function clearCart() {
+        cart = [];
+        saveAndRender();
+      }
+
+      function saveAndRender() {
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+      }
+
+      function updateTotal() {
+        const total = cart.reduce(
+          (sum, item) => sum + item.price * item.quantity,
+          0,
+        );
+        document.getElementById("total-amount").innerText =
+          total.toLocaleString("vi-VN") + "đ";
+      }
+
+      function checkout() {
+        if (cart.length === 0) return alert("Giỏ hàng trống!");
+        window.location.href = "dathang.html";
+      }
+
+      // Khởi tạo trang
+      window.onload = renderCart;
+    </script>
+  </body>
+</html>

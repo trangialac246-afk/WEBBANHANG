@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thực Đơn | TEA & COFFEE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "brand-dark": "#0f0f0f",
+              "brand-gold": "#c5a367",
+              "brand-soft": "#1a1a1a",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap");
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: #0f0f0f;
+        color: white;
+      }
+      .product-card {
+        transition: all 0.4s ease;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .product-card:hover {
+        transform: translateY(-8px);
+        border-color: #c5a367;
+        background: #1a1a1a;
+      }
+      .search-input:focus {
+        border-color: #c5a367;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(197, 163, 103, 0.2);
+      }
+      .no-results {
+        animation: fadeIn 0.5s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header
+      class="sticky top-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-white/10"
+    >
+      <div
+        class="container mx-auto px-4 py-4 flex justify-between items-center"
+      >
+        <a
+          href="index.html"
+          class="text-xl font-bold tracking-widest uppercase flex items-center gap-2"
+        >
+          <span class="text-brand-gold">TEA</span>
+          <span class="text-white">&</span>
+          <span class="text-white">COFFEE</span>
+        </a>
+        <nav
+          class="hidden lg:flex space-x-8 text-[11px] font-bold uppercase tracking-widest text-gray-400"
+        >
+          <a href="index.html" class="hover:text-brand-gold transition"
+            >Trang Chủ</a
+          >
+          <a href="sanpham.html" class="text-brand-gold">Thực Đơn</a>
+          <a href="dathang.html" class="hover:text-brand-gold transition"
+            >Đặt Hàng</a
+          >
+          <a href="phanhoi.html" class="hover:text-brand-gold transition"
+            >Phản Hồi</a
+          >
+          <a href="giohang.html" class="hover:text-brand-gold transition"
+            >Giỏ Hàng</a
+          >
+        </nav>
+        <div class="flex items-center space-x-4">
+          <div
+            class="hidden md:flex items-center space-x-4 text-[11px] font-bold uppercase"
+          >
+            <a href="dangnhap.html" class="hover:text-brand-gold transition">
+              <i class="fa-solid fa-right-to-bracket mr-1"></i> Đăng Nhập
+            </a>
+            <a
+              href="dangky.html"
+              class="bg-brand-gold text-black px-4 py-2 rounded-lg hover:bg-yellow-600 transition"
+            >
+              Đăng Ký
+            </a>
+          </div>
+          <a href="giohang.html" class="relative">
+            <i class="fa-solid fa-cart-shopping text-lg text-white"></i>
+            <span
+              id="cart-count"
+              class="absolute -top-2 -right-2 bg-red-600 text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-bold"
+              >0</span
+            >
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-grow">
+      <section class="py-16 text-center">
+        <p
+          class="text-brand-gold text-xs font-bold tracking-[0.4em] uppercase mb-2"
+        >
+          Signature Menu
+        </p>
+        <h1 class="text-4xl md:text-5xl font-bold uppercase tracking-tighter">
+          selection
+        </h1>
+      </section>
+
+      <!-- Phần tìm kiếm sản phẩm -->
+      <section class="container mx-auto px-4 mb-12">
+        <div class="max-w-md mx-auto">
+          <div class="relative">
+            <i
+              class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+            ></i>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Tìm kiếm thức uống..."
+              class="search-input w-full pl-12 pr-4 py-4 bg-brand-soft border border-white/10 rounded-2xl text-white placeholder-gray-500 focus:border-brand-gold transition-all"
+            />
+            <button
+              id="clear-search"
+              class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-brand-gold transition hidden"
+            >
+              <i class="fa-solid fa-times-circle"></i>
+            </button>
+          </div>
+          <div class="flex justify-center gap-4 mt-4">
+            <button
+              data-category="all"
+              class="filter-btn active-filter px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all"
+              style="background-color: #c5a367; color: black"
+            >
+              Tất cả
+            </button>
+            <button
+              data-category="coffee"
+              class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all bg-brand-soft text-gray-400 hover:text-white hover:border-brand-gold"
+            >
+              Cà Phê
+            </button>
+            <button
+              data-category="tea"
+              class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all bg-brand-soft text-gray-400 hover:text-white hover:border-brand-gold"
+            >
+              Trà
+            </button>
+            <button
+              data-category="other"
+              class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all bg-brand-soft text-gray-400 hover:text-white hover:border-brand-gold"
+            >
+              Khác
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="container mx-auto px-4 pb-24">
+        <div
+          id="products-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+        >
+          <!-- Sản phẩm sẽ được render bằng JavaScript -->
+        </div>
+        <div id="no-results" class="text-center py-20 hidden">
+          <i class="fa-solid fa-mug-hot text-6xl text-gray-600 mb-4"></i>
+          <p class="text-gray-500 text-lg">Không tìm thấy sản phẩm nào!</p>
+          <p class="text-gray-600 text-sm mt-2">
+            Vui lòng thử lại với từ khóa khác
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-black py-16 border-t border-white/5 text-center">
+      <div
+        class="text-xl font-bold tracking-widest mb-8 uppercase flex items-center justify-center gap-2"
+      >
+        <span class="text-brand-gold">TEA</span>
+        <span class="text-white">&</span>
+        <span class="text-white">COFFEE</span>
+      </div>
+
+      <div class="flex justify-center gap-6 mb-8">
+        <a
+          href="https://www.facebook.com/yourprofile"
+          target="_blank"
+          class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:border-brand-gold hover:text-brand-gold transition-all"
+        >
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a
+          href="https://www.tiktok.com/@yourprofile"
+          target="_blank"
+          class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:border-brand-gold hover:text-brand-gold transition-all"
+        >
+          <i class="fa-brands fa-tiktok"></i>
+        </a>
+        <a
+          href="https://www.instagram.com/yourprofile"
+          target="_blank"
+          class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:border-brand-gold hover:text-brand-gold transition-all"
+        >
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </div>
+
+      <div class="text-[10px] text-gray-600 tracking-[0.3em] uppercase">
+        © 2026 TEA & COFFEE PREMIUM EXPERIENCE
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+      // Dữ liệu sản phẩm
+      const products = [
+        {
+          id: 1,
+          name: "Cà Phê Muối",
+          price: 33000,
+          image: "images/cfm.jpg",
+          category: "coffee",
+          bestSeller: true,
+        },
+        {
+          id: 2,
+          name: "Bạc Xỉu",
+          price: 28000,
+          image: "images/bs.jpg",
+          category: "coffee",
+          bestSeller: false,
+        },
+        {
+          id: 3,
+          name: "Trà Đào Cam Sả",
+          price: 39000,
+          image: "images/td.jpg",
+          category: "tea",
+          bestSeller: false,
+        },
+        {
+          id: 4,
+          name: "Matcha Latte",
+          price: 45000,
+          image: "images/m.jpg",
+          category: "other",
+          bestSeller: false,
+        },
+        {
+          id: 5,
+          name: "Trà Vải Hồng",
+          price: 35000,
+          image: "images/tv.jpg",
+          category: "tea",
+          bestSeller: false,
+        },
+        {
+          id: 6,
+          name: "Americano",
+          price: 22000,
+          image: "images/a.jpg",
+          category: "coffee",
+          bestSeller: false,
+        },
+        {
+          id: 7,
+          name: "Sinh Tố Bơ",
+          price: 40000,
+          image: "images/stb.jpg",
+          category: "other",
+          bestSeller: false,
+        },
+        {
+          id: 8,
+          name: "Soda Ocean",
+          price: 36000,
+          image: "images/soda.jpg",
+          category: "other",
+          bestSeller: false,
+        },
+      ];
+
+      let currentSearchTerm = "";
+      let currentCategory = "all";
+
+      // Render sản phẩm
+      function renderProducts() {
+        const grid = document.getElementById("products-grid");
+        const noResults = document.getElementById("no-results");
+
+        let filteredProducts = products;
+
+        // Lọc theo danh mục
+        if (currentCategory !== "all") {
+          filteredProducts = filteredProducts.filter(
+            (p) => p.category === currentCategory,
+          );
+        }
+
+        // Lọc theo tìm kiếm
+        if (currentSearchTerm.trim() !== "") {
+          filteredProducts = filteredProducts.filter((p) =>
+            p.name.toLowerCase().includes(currentSearchTerm.toLowerCase()),
+          );
+        }
+
+        if (filteredProducts.length === 0) {
+          grid.classList.add("hidden");
+          noResults.classList.remove("hidden");
+          return;
+        }
+
+        grid.classList.remove("hidden");
+        noResults.classList.add("hidden");
+
+        grid.innerHTML = filteredProducts
+          .map(
+            (product) => `
+          <div class="product-card p-4 rounded-3xl" data-id="${product.id}" data-name="${product.name}" data-price="${product.price}" data-category="${product.category}">
+            <div class="relative overflow-hidden rounded-2xl aspect-square mb-4">
+              <img
+                src="${product.image}"
+                class="w-full h-full object-cover hover:scale-110 transition duration-500"
+                alt="${product.name}"
+                onerror="this.src='https://via.placeholder.com/300?text=No+Image'"
+              />
+              ${product.bestSeller ? '<span class="absolute top-3 left-3 bg-brand-gold text-black text-[9px] font-bold px-2 py-1 rounded-full uppercase">Best Seller</span>' : ""}
+            </div>
+            <h3 class="font-bold text-lg">${product.name}</h3>
+            <div class="flex justify-between items-center mt-4">
+              <span class="text-brand-gold font-bold">${product.price.toLocaleString("vi-VN")}đ</span>
+              <button
+                class="btn-add-to-cart bg-white text-black w-10 h-10 rounded-xl hover:bg-brand-gold hover:text-white transition"
+                data-id="${product.id}"
+                data-name="${product.name}"
+                data-price="${product.price}"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        `,
+          )
+          .join("");
+
+        // Gắn lại sự kiện cho các nút thêm vào giỏ
+        attachAddToCartEvents();
+      }
+
+      // Gắn sự kiện thêm vào giỏ
+      function attachAddToCartEvents() {
+        document.querySelectorAll(".btn-add-to-cart").forEach((btn) => {
+          btn.removeEventListener("click", handleAddToCart);
+          btn.addEventListener("click", handleAddToCart);
+        });
+      }
+
+      function handleAddToCart(e) {
+        e.stopPropagation();
+        const btn = e.currentTarget;
+        const id = btn.getAttribute("data-id");
+        const name = btn.getAttribute("data-name");
+        const price = parseInt(btn.getAttribute("data-price"));
+
+        // Gọi hàm addToCart từ script.js nếu có, hoặc tự xử lý
+        if (typeof window.addToCart === "function") {
+          window.addToCart(id, name, price);
+        } else {
+          // Tự xử lý lưu giỏ hàng
+          let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+          const existingItem = cart.find((item) => item.id == id);
+          if (existingItem) {
+            existingItem.quantity += 1;
+          } else {
+            cart.push({ id: parseInt(id), name, price, quantity: 1 });
+          }
+          localStorage.setItem("cart", JSON.stringify(cart));
+          updateCartCount();
+
+          // Hiệu ứng thông báo
+          btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+          setTimeout(() => {
+            btn.innerHTML = '<i class="fa-solid fa-plus"></i>';
+          }, 800);
+        }
+      }
+
+      function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const cartCountSpan = document.getElementById("cart-count");
+        if (cartCountSpan) cartCountSpan.textContent = count;
+      }
+
+      // Xử lý tìm kiếm
+      const searchInput = document.getElementById("search-input");
+      const clearBtn = document.getElementById("clear-search");
+
+      searchInput.addEventListener("input", (e) => {
+        currentSearchTerm = e.target.value;
+        if (currentSearchTerm.length > 0) {
+          clearBtn.classList.remove("hidden");
+        } else {
+          clearBtn.classList.add("hidden");
+        }
+        renderProducts();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        currentSearchTerm = "";
+        clearBtn.classList.add("hidden");
+        renderProducts();
+      });
+
+      // Xử lý lọc theo danh mục
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          // Cập nhật style active
+          filterBtns.forEach((b) => {
+            b.style.backgroundColor = "";
+            b.style.color = "";
+            b.classList.remove("active-filter");
+            b.classList.add("bg-brand-soft", "text-gray-400");
+          });
+          btn.style.backgroundColor = "#c5a367";
+          btn.style.color = "black";
+          btn.classList.add("active-filter");
+
+          currentCategory = btn.getAttribute("data-category");
+          renderProducts();
+        });
+      });
+
+      // Khởi tạo trang
+      renderProducts();
+      updateCartCount();
+    </script>
+  </body>
+</html>

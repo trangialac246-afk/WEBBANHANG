@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng Nhập | Tea & Coffee</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "coffee-dark": "#0f0f0f",
+              "coffee-gold": "#c5a367",
+              "coffee-soft": "#1a1a1a",
+            },
+            letterSpacing: { widest: ".25em" },
+          },
+        },
+      };
+    </script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      .nav-link {
+        position: relative;
+        transition: all 0.3s ease;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #c5a367;
+        transition: width 0.3s ease;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      .input-gold:focus {
+        border-color: #c5a367;
+        box-shadow: 0 0 0 3px rgba(197, 163, 103, 0.2);
+        outline: none;
+      }
+      .auth-card {
+        backdrop-filter: blur(12px);
+        background: rgba(26, 26, 26, 0.85);
+        border: 1px solid rgba(197, 163, 103, 0.2);
+      }
+      .shake {
+        animation: shake 0.4s ease-in-out;
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-8px);
+        }
+        75% {
+          transform: translateX(8px);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-coffee-dark text-white min-h-screen">
+    <!-- Header giống hệt index -->
+    <header
+      class="fixed w-full z-[100] bg-coffee-dark/80 backdrop-blur-md border-b border-white/5"
+    >
+      <div
+        class="container mx-auto px-6 py-5 flex justify-between items-center"
+      >
+        <a
+          href="index.html"
+          class="text-2xl font-bold tracking-widest flex items-center gap-2"
+        >
+          <span class="text-coffee-gold">TEA</span
+          ><span class="text-white">&</span><span>COFFEE</span>
+        </a>
+        <nav
+          class="hidden lg:flex items-center space-x-8 text-[13px] font-semibold uppercase tracking-wider"
+        >
+          <a href="index.html" class="nav-link">Trang Chủ</a>
+          <a href="sanpham.html" class="nav-link">Thực Đơn</a>
+          <a href="dathang.html" class="nav-link">Đặt Hàng</a>
+          <a href="phanhoi.html" class="nav-link">Phản Hồi</a>
+          <a href="giohang.html" class="nav-link">Giỏ Hàng</a>
+        </nav>
+        <div class="flex items-center space-x-6">
+          <div id="auth-buttons" class="hidden md:flex items-center gap-4">
+            <a
+              href="dangnhap.html"
+              class="text-sm font-medium hover:text-coffee-gold transition"
+            >
+              <i class="fa-solid fa-right-to-bracket mr-2"></i>Đăng Nhập
+            </a>
+            <a
+              href="dangky.html"
+              class="bg-coffee-gold text-black px-5 py-2 rounded-full text-sm font-bold hover:bg-white transition"
+            >
+              Đăng Ký
+            </a>
+          </div>
+          <a href="giohang.html" class="relative group">
+            <i
+              class="fa-solid fa-cart-shopping text-xl group-hover:text-coffee-gold transition"
+            ></i>
+            <span
+              id="cart-count"
+              class="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-bold"
+              >0</span
+            >
+          </a>
+          <button class="lg:hidden text-2xl" id="open-menu">
+            <i class="fa-solid fa-bars-staggered"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 bg-black z-[200] translate-x-full transition-transform duration-500 flex flex-col p-10"
+    >
+      <button class="self-end text-3xl mb-10" id="close-menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="flex flex-col gap-8 text-2xl font-bold uppercase">
+        <a href="index.html">Trang Chủ</a>
+        <a href="sanpham.html">Thực Đơn</a>
+        <a href="dathang.html">Đặt Hàng</a>
+        <a href="phanhoi.html">Phản Hồi</a>
+        <a href="giohang.html">Giỏ Hàng</a>
+      </div>
+    </div>
+
+    <!-- Main Content - Đăng Nhập -->
+    <main class="pt-36 pb-20">
+      <div class="container mx-auto px-6 max-w-md">
+        <div class="text-center mb-10">
+          <span
+            class="text-coffee-gold tracking-[0.3em] font-bold text-sm block mb-3 uppercase"
+            >WELCOME BACK</span
+          >
+          <h1 class="text-4xl font-bold">
+            Đăng <span class="text-coffee-gold">Nhập</span>
+          </h1>
+          <p class="text-gray-400 mt-3">
+            Đăng nhập để trải nghiệm ưu đãi đặc biệt
+          </p>
+        </div>
+
+        <div class="auth-card rounded-3xl p-8 shadow-2xl">
+          <form id="loginForm">
+            <div class="mb-5">
+              <label class="block text-sm font-semibold mb-2 text-gray-300">
+                <i class="fa-regular fa-envelope mr-2"></i>Email
+              </label>
+              <input
+                type="email"
+                id="loginEmail"
+                class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-3 text-white focus:border-coffee-gold transition-all input-gold"
+                placeholder="example@teacoffee.com"
+                required
+              />
+            </div>
+
+            <div class="mb-6">
+              <label class="block text-sm font-semibold mb-2 text-gray-300">
+                <i class="fa-solid fa-lock mr-2"></i>Mật khẩu
+              </label>
+              <input
+                type="password"
+                id="loginPassword"
+                class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-3 text-white focus:border-coffee-gold transition-all input-gold"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+
+            <div class="flex justify-between items-center mb-6 text-sm">
+              <label class="flex items-center gap-2 text-gray-400">
+                <input
+                  type="checkbox"
+                  id="rememberMe"
+                  class="accent-coffee-gold"
+                />
+                Ghi nhớ đăng nhập
+              </label>
+              <a href="#" class="text-coffee-gold hover:underline"
+                >Quên mật khẩu?</a
+              >
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-coffee-gold text-black font-extrabold py-3 rounded-xl hover:bg-white transition-all duration-300 shadow-lg flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-right-to-bracket"></i> ĐĂNG NHẬP
+            </button>
+          </form>
+
+          <div id="message" class="mt-5 text-center text-sm hidden"></div>
+
+          <div class="mt-6 text-center">
+            <p class="text-gray-400">
+              Chưa có tài khoản?
+              <a
+                href="dangky.html"
+                class="text-coffee-gold font-bold hover:underline"
+                >Đăng ký ngay</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-16 border-t border-white/5 mt-10">
+      <div class="container mx-auto px-6 text-center">
+        <div class="text-2xl font-bold tracking-[0.4em] mb-8 uppercase">
+          Tea<span class="text-coffee-gold">&</span>Coffee
+        </div>
+        <div class="flex justify-center gap-6 mb-10">
+          <a
+            href="#"
+            class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:border-coffee-gold hover:text-coffee-gold transition-all"
+          >
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a
+            href="#"
+            class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:border-coffee-gold hover:text-coffee-gold transition-all"
+          >
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+          <a
+            href="#"
+            class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:border-coffee-gold hover:text-coffee-gold transition-all"
+          >
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+        <div
+          class="flex justify-center gap-10 mb-10 text-gray-500 uppercase text-xs tracking-widest font-bold"
+        >
+          <a href="#" class="hover:text-white transition">Tuyển dụng</a>
+          <a href="#" class="hover:text-white transition">Cửa hàng</a>
+          <a href="#" class="hover:text-white transition">Liên hệ</a>
+        </div>
+        <p class="text-gray-600 text-[10px] uppercase tracking-widest">
+          &copy; 2026 Toàn bộ bản quyền thuộc về Tea & Coffee Studio
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script>
+      // Mobile menu
+      const openBtn = document.getElementById("open-menu");
+      const closeBtn = document.getElementById("close-menu");
+      const menu = document.getElementById("mobile-menu");
+
+      if (openBtn && closeBtn && menu) {
+        openBtn.onclick = () => menu.classList.remove("translate-x-full");
+        closeBtn.onclick = () => menu.classList.add("translate-x-full");
+      }
+
+      // Xử lý đăng nhập
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const email = document.getElementById("loginEmail").value;
+          const password = document.getElementById("loginPassword").value;
+          const remember = document.getElementById("rememberMe").checked;
+          const messageDiv = document.getElementById("message");
+
+          const result = window.AuthService.login(email, password, remember);
+
+          if (result.success) {
+            messageDiv.className = "mt-5 text-center text-sm text-green-400";
+            messageDiv.innerHTML =
+              '<i class="fa-solid fa-circle-check mr-2"></i> Đăng nhập thành công! Đang chuyển hướng...';
+            messageDiv.classList.remove("hidden");
+
+            setTimeout(() => {
+              window.location.href = "index.html";
+            }, 1500);
+          } else {
+            messageDiv.className = "mt-5 text-center text-sm text-red-400";
+            messageDiv.innerHTML =
+              '<i class="fa-solid fa-circle-exclamation mr-2"></i> ' +
+              result.message;
+            messageDiv.classList.remove("hidden");
+            document.querySelector(".auth-card").classList.add("shake");
+            setTimeout(() => {
+              document.querySelector(".auth-card").classList.remove("shake");
+            }, 400);
+          }
+        });
+    </script>
+  </body>
+</html>

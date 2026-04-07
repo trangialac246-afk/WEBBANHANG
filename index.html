@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tea & Coffee | Premium Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "coffee-dark": "#0f0f0f",
+              "coffee-gold": "#c5a367",
+              "coffee-soft": "#1a1a1a",
+            },
+            letterSpacing: { widest: ".25em" },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&display=swap");
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      .nav-link {
+        position: relative;
+        transition: all 0.3s ease;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #c5a367;
+        transition: width 0.3s ease;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      .hero-gradient {
+        background: linear-gradient(to right, #0f0f0f 40%, transparent 100%);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.6s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+
+  <body class="bg-coffee-dark text-white">
+    <header
+      class="fixed w-full z-[100] bg-coffee-dark/80 backdrop-blur-md border-b border-white/5"
+    >
+      <div
+        class="container mx-auto px-6 py-5 flex justify-between items-center"
+      >
+        <a
+          href="index.html"
+          class="text-2xl font-bold tracking-widest flex items-center gap-2"
+        >
+          <span class="text-coffee-gold">TEA</span
+          ><span class="text-white">&</span><span>COFFEE</span>
+        </a>
+
+        <nav
+          class="hidden lg:flex items-center space-x-8 text-[13px] font-semibold uppercase tracking-wider"
+        >
+          <a href="index.html" class="nav-link text-coffee-gold">Trang Chủ</a>
+          <a href="sanpham.html" class="nav-link">Thực Đơn</a>
+          <a href="dathang.html" class="nav-link">Đặt Hàng</a>
+          <a href="phanhoi.html" class="nav-link">Phản Hồi</a>
+          <a href="giohang.html" class="nav-link">Giỏ Hàng</a>
+        </nav>
+
+        <div class="flex items-center space-x-6">
+          <div id="auth-buttons" class="hidden md:flex items-center gap-4">
+            <a
+              href="dangnhap.html"
+              class="text-sm font-medium hover:text-coffee-gold transition"
+            >
+              <i class="fa-solid fa-right-to-bracket mr-2"></i>Đăng Nhập
+            </a>
+            <a
+              href="dangky.html"
+              class="bg-coffee-gold text-black px-5 py-2 rounded-full text-sm font-bold hover:bg-white transition"
+            >
+              Đăng Ký
+            </a>
+          </div>
+
+          <a href="giohang.html" class="relative group">
+            <i
+              class="fa-solid fa-cart-shopping text-xl group-hover:text-coffee-gold transition"
+            ></i>
+            <span
+              id="cart-count"
+              class="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-bold"
+              >0</span
+            >
+          </a>
+
+          <button class="lg:hidden text-2xl" id="open-menu">
+            <i class="fa-solid fa-bars-staggered"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 bg-black z-[200] translate-x-full transition-transform duration-500 flex flex-col p-10"
+    >
+      <button class="self-end text-3xl mb-10" id="close-menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="flex flex-col gap-8 text-2xl font-bold uppercase">
+        <a href="index.html" class="text-coffee-gold">Trang Chủ</a>
+        <a href="sanpham.html">Thực Đơn</a>
+        <a href="dathang.html">Đặt Hàng</a>
+        <a href="phanhoi.html">Phản Hồi</a>
+        <a href="giohang.html">Giỏ Hàng</a>
+      </div>
+    </div>
+
+    <main>
+      <section class="relative h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085"
+            class="w-full h-full object-cover opacity-40"
+            alt="Hero"
+          />
+          <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+        <div class="container mx-auto px-6 z-10">
+          <div class="max-w-2xl">
+            <span
+              class="text-coffee-gold tracking-[0.5em] font-bold text-sm block mb-4 uppercase"
+              >Est. 2026</span
+            >
+            <h1 class="text-6xl lg:text-8xl font-bold leading-none mb-8">
+              Simply <br /><span class="text-coffee-gold">Exceptional</span>
+            </h1>
+            <p class="text-gray-400 text-lg mb-10 leading-relaxed max-w-lg">
+              Không chỉ là thức uống, chúng tôi mang tới một trải nghiệm văn hóa
+              thưởng thức Trà & Cà phê hoàn toàn mới.
+            </p>
+            <div>
+              <a
+                href="sanpham.html"
+                class="inline-block bg-white text-black px-12 py-4 rounded-full font-bold hover:bg-coffee-gold hover:text-white transition-all duration-300 shadow-lg shadow-white/5"
+              >
+                Xem Thực Đơn
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-24 bg-coffee-dark">
+        <div class="container mx-auto px-6">
+          <div
+            class="flex flex-col md:flex-row justify-between items-end mb-16 gap-5"
+          >
+            <h2 class="text-4xl font-bold uppercase tracking-tighter">
+              Bộ sưu tập <br /><span class="text-coffee-gold">Nổi bật</span>
+            </h2>
+            <p class="text-gray-500 max-w-xs text-sm">
+              Tuyển chọn những hương vị đặc trưng được yêu thích nhất.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div
+              class="reveal bg-coffee-soft p-4 rounded-3xl group border border-white/5 hover:border-coffee-gold/50 transition-all"
+            >
+              <div
+                class="relative overflow-hidden rounded-2xl mb-6 aspect-square"
+              >
+                <img
+                  src="images/cfm.jpg"
+                  class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                  alt="Cà Phê Muối"
+                />
+              </div>
+              <h3 class="text-xl font-bold mb-2">Cà Phê Muối</h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Vị mặn tinh tế, lớp kem béo ngậy hòa quyện.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-coffee-gold font-bold">33.000đ</span>
+                <button
+                  data-id="sp-muoi"
+                  data-name="Cà Phê Muối"
+                  data-price="33000"
+                  class="btn-add-to-cart w-10 h-10 bg-white text-black rounded-full hover:bg-coffee-gold hover:text-white transition"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="reveal delay-100 bg-coffee-soft p-4 rounded-3xl group border border-white/5 hover:border-coffee-gold/50 transition-all"
+            >
+              <div
+                class="relative overflow-hidden rounded-2xl mb-6 aspect-square"
+              >
+                <img
+                  src="images/bs.jpg"
+                  class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                  alt="Bạc Xỉu"
+                />
+              </div>
+              <h3 class="text-xl font-bold mb-2">Bạc Xỉu</h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Sự kết hợp hoàn hảo giữa sữa đặc và cà phê.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-coffee-gold font-bold">28.000đ</span>
+                <button
+                  data-id="sp-bacxiu"
+                  data-name="Bạc Xỉu"
+                  data-price="28000"
+                  class="btn-add-to-cart w-10 h-10 bg-white text-black rounded-full hover:bg-coffee-gold hover:text-white transition"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="reveal delay-200 bg-coffee-soft p-4 rounded-3xl group border border-white/5 hover:border-coffee-gold/50 transition-all"
+            >
+              <div
+                class="relative overflow-hidden rounded-2xl mb-6 aspect-square"
+              >
+                <img
+                  src="images/a.jpg"
+                  class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                  alt="Americano"
+                />
+              </div>
+              <h3 class="text-xl font-bold mb-2">Americano</h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Hương vị nguyên bản cho ngày mới tỉnh táo.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-coffee-gold font-bold">22.000đ</span>
+                <button
+                  data-id="sp-americano"
+                  data-name="Americano"
+                  data-price="22000"
+                  class="btn-add-to-cart w-10 h-10 bg-white text-black rounded-full hover:bg-coffee-gold hover:text-white transition"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="reveal delay-300 bg-coffee-soft p-4 rounded-3xl group border border-white/5 hover:border-coffee-gold/50 transition-all"
+            >
+              <div
+                class="relative overflow-hidden rounded-2xl mb-6 aspect-square"
+              >
+                <img
+                  src="images/tv.jpg"
+                  class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                  alt="Trà Vải Hồng"
+                />
+              </div>
+              <h3 class="text-xl font-bold mb-2">Trà Vải Hồng</h3>
+              <p class="text-gray-400 text-sm mb-4">
+                Vị vải mọng nước cùng với hương thơm dịu.
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-coffee-gold font-bold">35.000đ</span>
+                <button
+                  data-id="sp-travaihong"
+                  data-name="Trà Vải Hồng"
+                  data-price="35000"
+                  class="btn-add-to-cart w-10 h-10 bg-white text-black rounded-full hover:bg-coffee-gold hover:text-white transition"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-black py-16 border-t border-white/5">
+      <div class="container mx-auto px-6 text-center">
+        <div class="text-2xl font-bold tracking-[0.4em] mb-8 uppercase">
+          Tea<span class="text-coffee-gold">&</span>Coffee
+        </div>
+
+        <div class="flex justify-center gap-6 mb-10">
+          <a
+            href="https://www.facebook.com/yourprofile"
+            target="_blank"
+            class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:border-coffee-gold hover:text-coffee-gold transition-all"
+          >
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a
+            href="https://www.tiktok.com/@yourprofile"
+            target="_blank"
+            class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:border-coffee-gold hover:text-coffee-gold transition-all"
+          >
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+          <a
+            href="https://www.instagram.com/yourprofile"
+            target="_blank"
+            class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white hover:border-coffee-gold hover:text-coffee-gold transition-all"
+          >
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+
+        <div
+          class="flex justify-center gap-10 mb-10 text-gray-500 uppercase text-xs tracking-widest font-bold"
+        >
+          <a href="#" class="hover:text-white transition">Tuyển dụng</a>
+          <a href="#" class="hover:text-white transition">Cửa hàng</a>
+          <a href="#" class="hover:text-white transition">Liên hệ</a>
+        </div>
+        <p class="text-gray-600 text-[10px] uppercase tracking-widest">
+          &copy; 2026 Toàn bộ bản quyền thuộc về Tea & Coffee Studio
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+      const openBtn = document.getElementById("open-menu");
+      const closeBtn = document.getElementById("close-menu");
+      const menu = document.getElementById("mobile-menu");
+
+      openBtn.onclick = () => menu.classList.remove("translate-x-full");
+      closeBtn.onclick = () => menu.classList.add("translate-x-full");
+
+      window.addEventListener("scroll", () => {
+        document.querySelectorAll(".reveal").forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+            el.classList.add("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

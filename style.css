@@ -1,0 +1,123 @@
+/* 1. Khai báo biến CSS mới - Tông Đen & Vàng Gold */
+:root {
+  --brand-dark: #0f0f0f; /* Đen sâu */
+  --brand-gold: #c5a367; /* Vàng đồng sang trọng */
+  --brand-soft-dark: #1a1a1a; /* Đen nhẹ cho card/nền phụ */
+  --text-gray: #a1a1aa; /* Xám cho chữ phụ */
+}
+
+/* 2. Cài đặt chung cho Body */
+body {
+  background-color: var(--brand-dark);
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* 3. Tùy chỉnh thanh cuộn (Scrollbar) cho đồng bộ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--brand-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brand-gold);
+  border-radius: 10px;
+}
+
+/* 4. Định nghĩa lại các lớp màu (Để khớp với HTML mới) */
+.text-gold {
+  color: var(--brand-gold);
+}
+.bg-gold {
+  background-color: var(--brand-gold);
+}
+.bg-soft-dark {
+  background-color: var(--brand-soft-dark);
+}
+
+/* 5. Nút bấm phong cách Luxury */
+.btn-primary {
+  background-color: var(--brand-gold);
+  color: #000;
+  padding: 12px 28px;
+  border-radius: 9999px; /* Nút bo tròn hoàn toàn trông sang hơn */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(197, 163, 103, 0.3);
+}
+
+/* 6. Hiệu ứng Zoom & Reveal */
+.btn-zoom-effect {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-zoom-effect:hover {
+  transform: scale(1.05);
+}
+
+/* Hiệu ứng hiện dần khi cuộn trang */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 7. Menu Link (Đã đổi từ gạch chân sang kiểu hiện đại hơn) */
+.nav-link {
+  position: relative;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--brand-gold);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* 8. Hero Section Custom */
+.hero-gradient {
+  background: linear-gradient(
+    to right,
+    var(--brand-dark) 30%,
+    transparent 100%
+  );
+}
+
+/* 9. Notification App */
+.app-notification {
+  background: var(--brand-soft-dark);
+  border-left: 4px solid var(--brand-gold);
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}

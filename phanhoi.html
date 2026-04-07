@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phản Hồi | TEA & COFFEE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "brand-dark": "#0a0a0a",
+              "brand-gold": "#c5a367",
+              "brand-soft": "#141414",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap");
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #0a0a0a;
+        color: white;
+      }
+      .feedback-card {
+        background-color: #111111;
+        border: 1px solid #1f1f1f;
+      }
+      /* Tùy chỉnh Input/Select/Textarea sang Dark Mode */
+      input,
+      select,
+      textarea {
+        background-color: #1a1a1a !important;
+        border: 1px solid #333 !important;
+        color: white !important;
+        transition: all 0.3s ease;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: #c5a367 !important;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(197, 163, 103, 0.1);
+      }
+      /* Custom select icon cho dark mode */
+      select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23c5a367'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1rem;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header
+      class="bg-black/90 border-b border-white/5 sticky top-0 z-50 backdrop-blur-md"
+    >
+      <div
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <a
+          href="index.html"
+          class="text-xl font-bold tracking-widest uppercase flex items-center gap-2"
+        >
+          <span class="text-brand-gold">TEA</span>
+          <span class="text-white">&</span>
+          <span class="text-white">COFFEE</span>
+        </a>
+        <nav
+          class="hidden lg:flex space-x-8 text-[13px] font-semibold uppercase tracking-widest"
+        >
+          <a
+            href="index.html"
+            class="text-white/70 hover:text-brand-gold transition"
+            >Trang Chủ</a
+          >
+          <a
+            href="sanpham.html"
+            class="text-white/70 hover:text-brand-gold transition"
+            >Thực Đơn</a
+          >
+          <a
+            href="dathang.html"
+            class="text-white/70 hover:text-brand-gold transition"
+            >Đặt Hàng</a
+          >
+          <a
+            href="phanhoi.html"
+            class="text-brand-gold border-b border-brand-gold pb-1"
+            >Phản Hồi</a
+          >
+          <a
+            href="giohang.html"
+            class="text-white/70 hover:text-brand-gold transition"
+            >Giỏ Hàng</a
+          >
+        </nav>
+        <div class="flex items-center space-x-4"></div>
+      </div>
+    </header>
+
+    <main class="flex-grow py-16">
+      <div class="container mx-auto px-6">
+        <h1
+          class="text-4xl font-bold mb-4 tracking-tighter text-center uppercase"
+        >
+          Gửi <span class="text-brand-gold">Phản Hồi</span>
+        </h1>
+        <p
+          class="text-center text-gray-500 text-sm uppercase tracking-[0.2em] mb-12"
+        >
+          Ý kiến của bạn là ưu tiên hàng đầu của chúng tôi
+        </p>
+
+        <div class="flex justify-center">
+          <div
+            class="w-full max-w-2xl feedback-card p-10 rounded-[2.5rem] shadow-2xl"
+          >
+            <form id="feedback-form" class="space-y-8">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                  <label
+                    for="name"
+                    class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2"
+                    >Họ và Tên (*)</label
+                  >
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    class="w-full p-4 rounded-2xl"
+                    placeholder="Nguyễn Văn A"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="contact"
+                    class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2"
+                    >Email / Số điện thoại (*)</label
+                  >
+                  <input
+                    type="text"
+                    id="contact"
+                    name="contact"
+                    required
+                    class="w-full p-4 rounded-2xl"
+                    placeholder="example@gmail.com"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="type"
+                  class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2"
+                  >Bạn muốn nói về điều gì?</label
+                >
+                <select
+                  id="type"
+                  name="type"
+                  class="w-full p-4 rounded-2xl cursor-pointer"
+                >
+                  <option value="compliment">Khen ngợi dịch vụ</option>
+                  <option value="suggestion">Góp ý cải tiến</option>
+                  <option value="complaint">Khiếu nại</option>
+                  <option value="other">Vấn đề khác</option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  for="message"
+                  class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2"
+                  >Nội dung Phản Hồi (*)</label
+                >
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  required
+                  class="w-full p-4 rounded-2xl"
+                  placeholder="Chia sẻ trải nghiệm của bạn tại đây..."
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full bg-brand-gold text-black font-black py-5 rounded-2xl uppercase tracking-[0.2em] hover:bg-white transition-all shadow-lg shadow-brand-gold/10 transform hover:-translate-y-1"
+              >
+                Gửi Phản Hồi Ngay
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-black py-16 border-t border-white/5 text-center">
+      <div
+        class="text-2xl font-black tracking-[0.3em] uppercase mb-6 flex items-center justify-center gap-2"
+      >
+        <span class="text-brand-gold">TEA</span>
+        <span class="text-white">&</span>
+        <span class="text-white">COFFEE</span>
+      </div>
+      <div class="flex justify-center space-x-6 mb-8">
+        <a href="#" class="text-gray-600 hover:text-brand-gold transition"
+          ><i class="fa-brands fa-facebook-f"></i
+        ></a>
+        <a href="#" class="text-gray-600 hover:text-brand-gold transition"
+          ><i class="fa-brands fa-instagram"></i
+        ></a>
+        <a href="#" class="text-gray-600 hover:text-brand-gold transition"
+          ><i class="fa-brands fa-tiktok"></i
+        ></a>
+      </div>
+      <p class="text-[10px] text-gray-700 tracking-[0.5em] uppercase">
+        © 2026 TEA & COFFEE — PREMIUM EXPERIENCE
+      </p>
+    </footer>
+
+    <div
+      id="notification-container"
+      class="fixed bottom-5 right-5 z-[1000]"
+    ></div>
+    <script src="js/script.js"></script>
+  </body>
+</html>
